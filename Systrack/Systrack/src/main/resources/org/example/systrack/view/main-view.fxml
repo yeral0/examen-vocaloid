@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="500.0" prefWidth="820.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.systrack.controller.MainController">
+   <top>
+      <VBox spacing="10.0" styleClass="encabezado">
+         <children>
+            <Label styleClass="titulo" text="Systrack" />
+            <Label styleClass="subtitulo" text="Tu biblioteca de canciones Vocaloid" />
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <Label text="Buscar (código o colección):" />
+                  <TextField fx:id="txtBuscar" prefWidth="260.0" promptText="Escribe para buscar..." />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Button fx:id="btnNuevo" mnemonicParsing="false" text="Nueva canción" />
+                  <Button fx:id="btnEditar" mnemonicParsing="false" text="Editar" />
+                  <Button fx:id="btnEliminar" mnemonicParsing="false" styleClass="boton-peligro" text="Eliminar" />
+               </children>
+            </HBox>
+         </children>
+         <padding>
+            <Insets bottom="10.0" left="15.0" right="15.0" top="15.0" />
+         </padding>
+      </VBox>
+   </top>
+   <center>
+      <TableView fx:id="tblCanciones" BorderPane.alignment="CENTER">
+         <columns>
+            <TableColumn fx:id="colCodigo" prefWidth="80.0" text="Código" />
+            <TableColumn fx:id="colTitulo" prefWidth="200.0" text="Título" />
+            <TableColumn fx:id="colTipo" prefWidth="110.0" text="Tipo" />
+            <TableColumn fx:id="colColeccion" prefWidth="170.0" text="Colección" />
+            <TableColumn fx:id="colEstado" prefWidth="110.0" text="Estado" />
+            <TableColumn fx:id="colPuntaje" prefWidth="130.0" text="Puntaje prioridad" />
+         </columns>
+         <BorderPane.margin>
+            <Insets bottom="15.0" left="15.0" right="15.0" />
+         </BorderPane.margin>
+      </TableView>
+   </center>
+</BorderPane>
